@@ -1,4 +1,3 @@
-
 /*
  * 1. VARIABLE DECLARATIONS AND DATA TYPES
  *
@@ -80,7 +79,7 @@ console.log(isEmpty({})); // false
 /*
  * 4. COMPARISON AND ARITHMETIC OPERATORS
  *
- * Demonstrate unexpected JavaScript comparison results.
+ * Demonstrating unexpected JavaScript comparison results.
  */
 
 function explainComparisons() {
