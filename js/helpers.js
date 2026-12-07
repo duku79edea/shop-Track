@@ -155,3 +155,108 @@ function sumAll(){
     return sum;
 }
 console.log(sumAll(12, 45, 67, 89, 12));
+
+function fn(i){
+    console.log(i)
+}
+function repeat(fn, times){
+    for(let i = 0; i < times; i++){
+        fn(i)
+    }
+}
+repeat(fn, 5)
+
+function applyToEach(list, fn){
+    const results = []
+    for(let i = 0; i < list.length; i++){
+        results.push(fn(list[i], i, list))
+    }
+    return results;
+}
+function func(elem){
+    return elem * 3;
+}
+console.log(applyToEach([3, 5, 6, 7, 8], func))
+
+function createIdGenerator(prefix){
+    let count = 0;
+    return function(){
+        count++;
+        const padded = String(count).padStart(3, "0");
+        return `${prefix}${padded}`;
+    }
+    // Once we call the createIdGenerator, JavaScript creates memory for the count variable and returns function
+    // Because the returned inner function forms a closure over this lexical environment,
+    // JavaScript keeps 'count' alive in memory after createIdGenerator finishes executing,
+    // allowing it to persist and update across calls while staying private from outside access.
+
+}
+const nextOrderId = createIdGenerator("0");
+console.log(nextOrderId());
+console.log(nextOrderId());
+console.log(nextOrderId());
+console.log(nextOrderId());
+
+
+function makeCounter(){
+    let count = 9;
+    return {
+        increment: function increment() {
+            count++;
+            return count;
+        },
+        decrement: function decrement() {
+            count--;
+            return count;
+        },
+        getValue: function getValue() {
+            return count;
+        }
+    }
+}
+const counter = makeCounter();
+counter.increment();
+counter.decrement();
+counter.getValue();
+console.log(counter.increment())
+console.log(counter.increment())
+console.log(counter.increment())
+console.log(counter.decrement())
+console.log(counter.getValue())
+
+function name(){
+    return "My name is Derich"
+}
+function once(fn){
+    let hasRun = false;
+    let results;
+
+    return function(){
+        if(!hasRun){
+            hasRun = true;
+            results = fn()
+        }
+        return results
+    }
+}
+const results = once(name)
+console.log(results());
+console.log(results());
+console.log(results());
+
+var message = "I am Global"; // Declared outside any function, so it lives in the global scope.
+
+// 2. FUNCTION DEMONSTRATING LOCAL SCOPE & ACCIDENTAL GLOBAL
+function scopeDemo() {
+    var message = "I am Local"; // Creates a brand-new local variable inside this function, hiding the global one.
+    console.log("Inside function (local):", message); // Logs "I am Local" because JavaScript checks local scope first.
+
+    // FORGETTING 'var'
+    leakedVar = "I leaked to Global!"; // Without var/let/const, JS attaches this directly to the global object (e.g., window).
+}
+
+
+console.log("Before function (global):", message); // Logs "I am Global" (the original global variable).
+scopeDemo(); // Executes the function, creating and logging the local 'message' and leaking 'leakedVar'.
+console.log("After function (global):", message); // Still logs "I am Global" because the local 'var message' did not overwrite it.
+console.log("Outside function (leaked):", leakedVar); // Logs "I leaked to Global!"—accessible outside even though it was created inside!
