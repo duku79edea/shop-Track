@@ -1,100 +1,157 @@
-/*Declare these variables at the top of the file and log each one with its typeof:
-shopName (string), openingYear (number), isOpen (boolean), manager (null), nextPromo (declared but not assigned),
-categoriesCount (number of unique categories, count it by hand for now). */
+
+/*
+ * 1. VARIABLE DECLARATIONS AND DATA TYPES
+ *
+ * Declare variables and log their values and data types.
+ */
+
 const shopName = "Farm Link";
 const openingYear = 2020;
 const isOpen = true;
 const manager = null;
 let nextPromo;
-const categoriesCount = 4
+const categoriesCount = 4;
 
-console.log(typeof shopName);
-console.log(typeof openingYear);
-console.log(typeof isOpen);
-console.log(typeof manager);
-console.log(typeof nextPromo);
-console.log(typeof categoriesCount);
+console.log(shopName, typeof shopName);
+console.log(openingYear, typeof openingYear);
+console.log(isOpen, typeof isOpen);
+console.log(manager, typeof manager);
+console.log(nextPromo, typeof nextPromo);
+console.log(categoriesCount, typeof categoriesCount);
 
-// converting to numbers a values
+
+/*
+ * 2. NUMBER CONVERSION
+ *
+ * Convert a value to a number.
+ * Return 0 only when the conversion produces NaN.
+ */
+
 function toNumber(value) {
-    const num = Number(value);
-    //console.log(typeof num);
-    //console.log(num)
-    return num ? num : 0;
+    const result = Number(value);
+
+    if (Number.isNaN(result)) {
+        return 0;
+    }
+
+    return result;
 }
-//"15000", "15,000", "", null, "abc", true.
-console.log(toNumber("15000"))
-console.log(toNumber("15,000"))
-console.log(toNumber(""))
-console.log(toNumber(null))
-console.log(toNumber("abc"))
-console.log(toNumber("true"))
+
+console.log(toNumber("15000")); // 15000
+console.log(toNumber("15,000")); // 0
+console.log(toNumber("")); // 0
+console.log(toNumber(null)); // 0
+console.log(toNumber("abc")); // 0
+console.log(toNumber(true)); // 1
 
 
-// "", null, undefined, 0, NaN and an empty array
+/*
+ * 3. CHECKING EMPTY VALUES
+ *
+ * Return true for:
+ * "", null, undefined, 0, NaN and an empty array.
+ */
+
 function isEmpty(value) {
-    return value === null ||
-        value === undefined ||
-        Number.isNaN(value) ||
+    return (
         value === "" ||
+        value === null ||
+        value === undefined ||
         value === 0 ||
-        Array.isArray(value) && value.length === 0;
+        Number.isNaN(value) ||
+        (Array.isArray(value) && value.length === 0)
+    );
 }
-console.log(isEmpty(null));
-console.log(isEmpty(undefined));
-console.log(isEmpty(NaN));
-console.log(isEmpty(0));
-console.log(isEmpty(""));
-console.log(isEmpty([]));
 
-//explain comparisons
+console.log(isEmpty("")); // true
+console.log(isEmpty(null)); // true
+console.log(isEmpty(undefined)); // true
+console.log(isEmpty(0)); // true
+console.log(isEmpty(NaN)); // true
+console.log(isEmpty([])); // true
+
+console.log(isEmpty("Hello")); // false
+console.log(isEmpty(25)); // false
+console.log(isEmpty([1, 2, 3])); // false
+console.log(isEmpty(false)); // false
+console.log(isEmpty({})); // false
+
+
+/*
+ * 4. COMPARISON AND ARITHMETIC OPERATORS
+ *
+ * Demonstrate unexpected JavaScript comparison results.
+ */
+
 function explainComparisons() {
-    // 1. The comparisons operators (==) and (===)
-    //The below comparison will be true because the empty string is automatically coerced to zero
-    console.log(0 == ""); // true
-    //The below comparison will be false because the strict equality checks for both value and the data type, so number is not equal to a string
-    console.log(0 === ""); // false
-    //The below comparison will be true, because JavaScript treats the two to be loosely equal to each other
+
+    // Loose equality converts values before comparing.
+    console.log(0 == ""); // true: "" is converted to 0.
+
+    // Strict equality checks both value and data type.
+    console.log(0 === ""); // false: Number and String are different types.
+
+    // Loose equality considers null and undefined equal.
     console.log(null == undefined); // true
-    // The below comparison will be false, because null and undefined are two different primitive datatypes. So null is not equals to undefined
+
+    // Strict equality does not consider them equal.
     console.log(null === undefined); // false
-    // The below comparison will be false, because NaN by the standards of the IEEE 754 is not equaling to anything even itself
+
+    // NaN is not equal to anything, including itself.
     console.log(NaN == NaN); // false
 
-    // 2. Arithmetic operators (+, *, -)
-    // The below operation will result to 10, because the * operator works on numbers only JavaScript coerces the strings to numbers and perform the operation
+    // Multiplication converts numeric strings into numbers.
     console.log("5" * "2"); // 10
-    // The below operation will result to 52, since the + operator is used for joining strings so JavaScript coerces the values to strings and adds them together
-    console.log("5" + 2); // 52
-    // The below operation will result to an object, this has being a bug from the first version of JavaScript
-    console.log(typeof null); // object
 
-    // 3. Chained relational operators
-    // The below relational comparison will be true, because the comparison begins from the left to the right
-    // ( 1 > 2 )> 3 => (true) > 3 => ( true is coerced to 1 ) > 3: true
-    console.log(1 < 2 < 3); // true
-    // The below will be false
-    // ( 3 > 2 ) > 1 => ( true ) > 1 => ( true is coerced to 1) > 1: false
-    console.log(3 > 2 > 1);
+    // The + operator joins strings when one operand is a string.
+    console.log("5" + 2); // "52"
+
+    // typeof null returns "object" due to a historical JavaScript bug.
+    console.log(typeof null); // "object"
+
+    // Comparisons are evaluated from left to right.
+    console.log(1 < 2 < 3); // true: true becomes 1, then 1 < 3.
+
+    console.log(3 > 2 > 1); // false: true becomes 1, then 1 > 1.
+
+    // Loose equality converts the string into a number.
+    console.log(10 == "10"); // true
+
+    // Boolean true is converted to 1.
+    console.log(true == 1); // true
+
+    // Boolean and Number are different types.
+    console.log(false === 0); // false
 }
+
 explainComparisons();
 
-// Hoisting demo
-// 1. Function declaration
-fun1();
-/* fun1 is hoisted with its full definition because it is a function declaration.
-   We can call it before defining it, so the console logs: "I am super glad 1" */
-function fun1() {
-    console.log("I am super glad 1");
+
+/*
+ * 5. HOISTING
+ *
+ * Demonstrate the difference between function declarations
+ * and function expressions.
+ */
+
+// Function declaration
+sayHello();
+
+function sayHello() {
+    console.log("Hello!");
 }
 
-// 2. Function expression
-/* fun2 is a function expression assigned to a const variable (which stays in the
-   Temporal Dead Zone until initialized). Calling it early throws a ReferenceError:
-   "Cannot access 'fun2' before initialization"
-    when declared with var the function is hoisted and initialized with undefined,
-    so the error that will be thrown is "fun2 is not a function"*/
-fun2();
-const fun2 = function() {
-    console.log("I am super glad 2");
+// Function declarations are hoisted with their definitions.
+// Therefore, they can be called before their position in the code.
+
+
+// Function expression
+const sayGoodbye = function () {
+    console.log("Goodbye!");
 };
+
+sayGoodbye();
+
+// Function expressions assigned to const are not initialized
+// until execution reaches their declaration.
+// Calling them before initialization causes a ReferenceError.
