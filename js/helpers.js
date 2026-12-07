@@ -246,7 +246,7 @@ console.log(results());
 
 var message = "I am Global"; // Declared outside any function, so it lives in the global scope.
 
-// 2. FUNCTION DEMONSTRATING LOCAL SCOPE & ACCIDENTAL GLOBAL
+//FUNCTION DEMONSTRATING LOCAL SCOPE & ACCIDENTAL GLOBAL
 function scopeDemo() {
     var message = "I am Local"; // Creates a brand-new local variable inside this function, hiding the global one.
     console.log("Inside function (local):", message); // Logs "I am Local" because JavaScript checks local scope first.
