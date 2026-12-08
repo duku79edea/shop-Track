@@ -254,8 +254,6 @@ function scopeDemo() {
     // FORGETTING 'var'
     leakedVar = "I leaked to Global!"; // Without var/let/const, JS attaches this directly to the global object (e.g., window).
 }
-
-
 console.log("Before function (global):", message); // Logs "I am Global" (the original global variable).
 scopeDemo(); // Executes the function, creating and logging the local 'message' and leaking 'leakedVar'.
 console.log("After function (global):", message); // Still logs "I am Global" because the local 'var message' did not overwrite it.
