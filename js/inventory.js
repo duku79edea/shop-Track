@@ -34,3 +34,31 @@ function findById3(list, id){
 console.log(findById(products, "P001"));
 console.log(findById2(products, "P0022"));
 console.log(findById3(products, "P003"));
+
+// map -> array of names
+function getNames(list){
+    return list.map(person => person.name)
+}
+console.log(getNames(customers));
+
+// reduce -> sum of price * stock
+function totalInventoryValue(list){
+    const totalArr = list.map(item => item.price * item.stock)
+    return totalArr.reduce((cur, acc) => cur + acc, 0);
+}
+console.log(totalInventoryValue(products));
+
+// forEach -> group by categories, {accessories: [.....], displays: [....]}
+function groupByCategory(list){
+    const grouped = {}
+    list.forEach(item => {
+        const key = item.category;
+        if(!grouped[key]){
+            grouped[key] = [];
+        }
+        grouped[key].push(item);
+    })
+    return grouped;
+}
+const results = groupByCategory(products);
+console.log(results);
