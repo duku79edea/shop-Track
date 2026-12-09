@@ -62,3 +62,27 @@ function groupByCategory(list){
 }
 const results = groupByCategory(products);
 console.log(results);
+
+function allTags(list){
+    const newArr = []
+    for(let i = 0; i < list.length; i++){
+        const productTag  = list[i].tags
+        for(let j = 0; j < productTag.length; j++){
+            const currentTag = productTag[j]
+            if(newArr.indexOf(currentTag) === -1){
+                newArr.push(currentTag)
+            }
+        }
+    }
+    return newArr.sort();
+}
+console.log(allTags(products));
+
+function sortByPrice(list, direction) {
+    const copy = list.slice()
+    if(direction === "asc") {
+       return copy.sort((a, b) => a.price - b.price)
+    }
+    return copy.sort((a, b) => b.price - a.price)
+}
+console.log(sortByPrice(products, "asc"));
