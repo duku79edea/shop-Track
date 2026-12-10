@@ -1,5 +1,6 @@
 import { customers, products, orders } from "./data.js";
 
+// function to get the discount rate of the tier
 function getDiscountRate(tier){
     switch(tier){
         case "gold":
@@ -14,6 +15,7 @@ function getDiscountRate(tier){
 }
 console.log(getDiscountRate(customers[0]?.tier))
 
+// function that labels the stock either out of stock, low stock, in stock and plenty.
 function stockLabel(stock){
     if(stock === 0){
         return "Out of Stock"
@@ -27,6 +29,7 @@ function stockLabel(stock){
 }
 console.log(stockLabel(products[6]?.stock))
 
+//function that count the number of stock in the products list
 function countInStock(list){
     let count = 0;
     for(let i = 0; i < list.length; i++){
@@ -38,6 +41,7 @@ function countInStock(list){
 }
 console.log(countInStock(products))
 
+// function to find first out-of-stock product in the products list
 function findFirstOutOfStock(list){
     let stockName = null
     for (let i = 0; i < list.length; i++){
@@ -50,6 +54,7 @@ function findFirstOutOfStock(list){
 }
 console.log(findFirstOutOfStock(products))
 
+// function to print the names of stock except those with category being specified in the function
 function printNameExcept(list, category){
     for(let i = 0; i < list.length; i++){
         if(list[i].category === category){
@@ -60,6 +65,7 @@ function printNameExcept(list, category){
 }
 printNameExcept(products, "furniture")
 
+// function to sum the quantity of items of a specified product
 function sumQuantity(order){
     let sumOfQty = 0;
     for(let i = 0; i < order.items.length; i++){
@@ -69,6 +75,7 @@ function sumQuantity(order){
 }
 console.log(sumQuantity(orders[2]));
 
+// function to calculate the total of orders from of a specific product
 function totalOrder(order, list){
     let total = 0;
     for(let i = 0; i < order.items.length; i++){
@@ -84,6 +91,7 @@ function totalOrder(order, list){
 }
 console.log(totalOrder(orders[0], products));
 
+// function to count down the stock from the total up to sold out
 function countDownStock(n){
     while(n >= 1){
         console.log(n);
@@ -93,6 +101,7 @@ function countDownStock(n){
 }
 console.log(countDownStock(products[0]?.stock));
 
+// function that asks a user to input a number between 1 and 10, once the user places the right number return it or else ask the user again
 function askUntilValid(){
     let num;
     do{
@@ -103,17 +112,21 @@ function askUntilValid(){
 }
 console.log(askUntilValid());
 
+// generating an N * N multiplication table
 function multiplicationTable(n){
+    const table = []
     for(let i = 1; i <= n; i++){
-        let row = "";
+        let currentRow = [];
         for(let j = 1; j <= n; j++){
-            row += (i * j) + "\t"
+            currentRow.push(i * j);
         }
-        console.log(row);
+        table.push(currentRow);
     }
+    return table
 }
-multiplicationTable(4);
+console.log(multiplicationTable(4))
 
+// function that formats the price of a product to have the thousands separator
 function formatPrice(amount){
     const str = String(amount);
     const separator = ","
@@ -132,7 +145,7 @@ function formatPrice(amount){
 }
 console.log(formatPrice(products[2]?.stock))
 
-
+// function that formats the date: for instance the date 2026-11-02 will become  02 Nov 2026
 function formatDate(dateString){
     const monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const [year, month, date] = dateString.split('-');
@@ -141,11 +154,13 @@ function formatDate(dateString){
 }
 console.log(formatDate("2026-9-02"))
 
+//function to separate the words using a dash
 function slugify(text){
     return text.trim().split(" ").join("-")
 }
 console.log(slugify("21 July 2029"));
 
+//function to sum all the arguments that will be passed in a function using the concept of the arguments object
 function sumAll(){
     let sum = 0;
     for(let i = 0; i < arguments.length; i++){
@@ -156,6 +171,7 @@ function sumAll(){
 }
 console.log(sumAll(12, 45, 67, 89, 12));
 
+// closures concept: a function that returns another function n number of times
 function fn(i){
     console.log(i)
 }
@@ -166,6 +182,7 @@ function repeat(fn, times){
 }
 repeat(fn, 5)
 
+// Implemented map method that imitates what the native map method of js do
 function applyToEach(list, fn){
     const results = []
     for(let i = 0; i < list.length; i++){
@@ -178,6 +195,7 @@ function func(elem){
 }
 console.log(applyToEach([3, 5, 6, 7, 8], func))
 
+// Id generator using the concepts of closures
 function createIdGenerator(prefix){
     let count = 0;
     return function(){
@@ -197,7 +215,7 @@ console.log(nextOrderId());
 console.log(nextOrderId());
 console.log(nextOrderId());
 
-
+// making a counter using the concept of closures
 function makeCounter(){
     let count = 9;
     return {
@@ -224,6 +242,7 @@ console.log(counter.increment())
 console.log(counter.decrement())
 console.log(counter.getValue())
 
+// a function returns a function once for the first time it is called, whereas in the second call it remembers the first call
 function name(){
     return "My name is Derich"
 }
@@ -244,6 +263,7 @@ console.log(results());
 console.log(results());
 console.log(results());
 
+// Accidental forgetting of putting the var keyword when declaring a variable using the var
 var message = "I am Global"; // Declared outside any function, so it lives in the global scope.
 
 //FUNCTION DEMONSTRATING LOCAL SCOPE & ACCIDENTAL GLOBAL
